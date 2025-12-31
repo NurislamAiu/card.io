@@ -1,0 +1,256 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Manrope', sans-serif;
+  background: #07070a;
+  color: #ffffff;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 32px 14px;
+  overflow-x: hidden;
+}
+
+/* Фоновая анимация */
+.background {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 15%, rgba(198,40,40,0.25), transparent 40%),
+    radial-gradient(circle at 80% 85%, rgba(255,60,60,0.15), transparent 45%);
+  animation: pulse 8s ease-in-out infinite;
+  z-index: -1;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
+}
+
+.container {
+  width: 100%;
+  max-width: 420px;
+}
+
+/* Анимации */
+.fade-in {
+  animation: fadeIn 1s ease forwards;
+  opacity: 0;
+}
+
+.slide-up {
+  animation: slideUp 0.9s ease forwards;
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.delay-1 { animation-delay: .2s; }
+.delay-2 { animation-delay: .4s; }
+.delay-3 { animation-delay: .6s; }
+.delay-4 { animation-delay: .8s; }
+.delay-5 { animation-delay: 1s; }
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* HERO */
+.tag {
+  display: inline-block;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  color: #ff3b3b;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+h1 {
+  font-size: 34px;
+  line-height: 1.1;
+  font-weight: 800;
+  margin-bottom: 14px;
+}
+
+h1 span {
+  color: #ff3b3b;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #b5b5b5;
+}
+
+/* SECTIONS */
+section {
+  margin-bottom: 44px;
+}
+
+h2 {
+  font-size: 18px;
+  margin-bottom: 14px;
+  color: #ff3b3b;
+}
+
+p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #e0e0e0;
+  margin-bottom: 12px;
+}
+
+/* PRINCIPLES */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.grid div {
+  padding: 16px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #111118, #0c0c11);
+  border: 1px solid rgba(255,60,60,0.3);
+  font-weight: 600;
+}
+
+/* CTA */
+.cta {
+  text-align: center;
+}
+
+.cta-btn {
+  display: inline-block;
+  padding: 16px 36px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #c62828, #ff3b3b);
+  color: #ffffff;
+  font-weight: 800;
+  text-decoration: none;
+  font-size: 15px;
+  box-shadow: 0 20px 50px rgba(255,60,60,0.5);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.cta-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 30px 70px rgba(255,60,60,0.7);
+}
+
+.cta-note {
+  margin-top: 14px;
+  font-size: 13px;
+  color: #9a9a9a;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  font-size: 12px;
+  color: #7a7a7a;
+}
+
+/* === базовое опущено, см. прошлую версию === */
+
+/* PHOTO */
+.photo-wrapper {
+  position: relative;
+  width: 160px;
+  height: 160px;
+  margin: 0 auto 28px;
+}
+
+.photo-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 24px;
+  position: relative;
+  z-index: 2;
+}
+
+.photo-glow {
+  position: absolute;
+  inset: -12px;
+  background: radial-gradient(circle, rgba(255,60,60,0.45), transparent 65%);
+  filter: blur(18px);
+  z-index: 1;
+}
+
+/* SOCIALS */
+.socials {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 44px;
+}
+
+.social-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #111118, #0c0c11);
+  border: 1px solid rgba(255,60,60,0.35);
+  text-decoration: none;
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.social-card img {
+  width: 28px;
+  height: 28px;
+}
+
+.social-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 20px 45px rgba(255,60,60,0.45);
+}
+
+/* CONTENT BLOCKS */
+.block {
+  margin-bottom: 44px;
+}
+
+.block h2 {
+  font-size: 18px;
+  margin-bottom: 14px;
+  color: #ff3b3b;
+}
+
+.block p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #e2e2e2;
+}
+
+/* LIST */
+.list {
+  list-style: none;
+  padding-left: 0;
+}
+
+.list li {
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #111118, #0c0c11);
+  border: 1px solid rgba(255,60,60,0.25);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+
